@@ -1,6 +1,6 @@
 {
   "name": "cvtop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A terminal-inspired personal website and PDF résumé, powered by YAML, Astro and Typst.",
   "private": true,
   "type": "module",

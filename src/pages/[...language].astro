@@ -33,6 +33,15 @@ const hasRows = groups.length > 0;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <script define:vars={{ primaryAlias: Astro.params.language === primary }}>
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        // Moving up a directory needs a new document so relative assets still resolve.
+        if (primaryAlias) location.replace('../' + location.search + location.hash);
+        else if (location.pathname.endsWith('/index.html')) {
+          history.replaceState(history.state, '', './' + location.search + location.hash);
+        }
+      }
+    </script>
     {cv.summary && <meta name="description" content={cv.summary} />}
     <link rel="icon" type="image/svg+xml" href={base + 'mascot.svg'} />
     <Theme />

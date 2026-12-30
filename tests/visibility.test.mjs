@@ -97,7 +97,7 @@ test('双语、父级隐藏、空模块、重叠工龄、分端连续编号及�
   assert.doesNotMatch(index + en + web, /resume\.(zh|en)\.pdf|data-key="F8"|download=/);
   assert.match(index, /href="\.\/zh\/index\.html"/);
   assert.match(en, /href="\.\.\/zh\/index\.html"/);
-  assert.match(web, /href="\.\.\/en\/index\.html"/);
+  assert.match(web, /href="\.\.\/index\.html"/);
   assert.match(en, /FirstEnglish.*SecondEnglish/s);
   assert.doesNotMatch(index + en, /林舟|PaperText|SharedEmployer/);
   assert.match(english, /FirstEnglish.*SecondEnglish.*PaperText/);

@@ -247,9 +247,9 @@ Normal pushes skip deployment while Pages is disabled. A manual run attempts dep
 
 ### Other static hosts
 
-Upload only the contents of the verified `dist/` directory. Preserve the folder structure, including `licenses/`. The homepage uses the default language, with individual pages at `en/` and `zh/` when available. Relative links support both a domain root and a repository subpath.
+Upload only the contents of the verified `dist/` directory. Preserve the folder structure, including `licenses/`. The default language uses the site root. With Chinese as the default, the homepage is `/cvtop/` and English lives at `/cvtop/en/`. Existing links to `/cvtop/zh/` and explicit `index.html` pages still work. Relative links support both a domain root and a repository subpath.
 
-For offline sharing, zip the contents of `dist/` or open `dist/index.html` directly. If you upgrade a site that previously hosted `resume.en.pdf` or `resume.zh.pdf`, remove those files from the host and caches and verify that the old URLs no longer serve them.
+For offline sharing, zip the contents of a local `dist/` build or open `dist/index.html` directly. Local files keep explicit filenames so language switching works without JavaScript. The GitHub Pages workflow generates directory links. If you upgrade a site that previously hosted `resume.en.pdf` or `resume.zh.pdf`, remove those files from the host and caches and verify that the old URLs no longer serve them.
 
 ## Build and test
 
@@ -262,7 +262,7 @@ For offline sharing, zip the contents of `dist/` or open `dist/index.html` direc
 | `npm run check` | Check Astro components and TypeScript |
 | `npm test` | Test both outputs, visibility, single-language builds, pagination, errors and publishing checks |
 | `npm run verify` | Run type checks, tests and the website build, including domain root and subpath checks |
-| `npm run test:browser` | Exercise keyboard navigation, search, timeline updates and offline language switching in Chrome |
+| `npm run test:browser` | Exercise keyboard navigation, search, timeline updates, clean URLs and offline language switching in Chrome |
 
 Only `npm test` and `npm run verify` need both Typst and Poppler (`pdftotext`, `pdffonts`, `pdfinfo`). Install Poppler with `brew install poppler` on macOS or `sudo apt-get install poppler-utils` on Ubuntu.
 

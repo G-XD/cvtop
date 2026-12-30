@@ -72,8 +72,9 @@ for (const [file, lang] of pages) {
       if (/^<(?:link|script)\b/.test(tag)) assets.push(target);
       const code = tag.match(/\bhreflang="(\w+)"/)?.[1];
       if (code) {
-        assert.ok(ref.endsWith('/index.html'), file + ' 离线语言链接缺少文件名');
-        assert.equal(target, code + '/index.html');
+        const suffix = process.env.CVTOP_PAGES === '1' ? '/' : '/index.html';
+        assert.ok(ref.endsWith(suffix), file + ' 语言链接应以 ' + suffix + ' 结尾');
+        assert.equal(target, code === main ? 'index.html' : code + '/index.html');
         menu.push(code);
       }
     }

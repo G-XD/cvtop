@@ -50,6 +50,8 @@ jobs:
 
       - run: npm ci
       - run: npm run verify
+        env:
+          CVTOP_PAGES: '1'
       - name: Check offline navigation in Chrome
         run: |
           if command -v google-chrome >/dev/null; then

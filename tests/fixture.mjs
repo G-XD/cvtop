@@ -13,8 +13,8 @@ export function printFixture(t) {
     for (const file of files) cpSync(file, join(cwd, file), { recursive: true });
   };
   copy(['resume.typ', 'labels.json', 'fonts', 'themes']);
-  const run = (file, args) => execFileSync(file, args, {
-    cwd, encoding: 'utf8', env: { ...process.env, TYPST: typst, ASTRO_TELEMETRY_DISABLED: '1' },
+  const run = (file, args, env = {}) => execFileSync(file, args, {
+    cwd, encoding: 'utf8', env: { ...process.env, TYPST: typst, ASTRO_TELEMETRY_DISABLED: '1', CVTOP_PAGES: '', ...env },
     stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
   });
   const extract = (file, mode = '-layout') => run('pdftotext', [mode, file, '-']);
@@ -33,7 +33,7 @@ export function sandbox(t, fixture = printFixture(t)) {
   symlinkSync(resolve('node_modules'), join(cwd, 'node_modules'), 'junction');
   return {
     ...fixture,
-    build: () => run(process.execPath, [resolve('node_modules/astro/bin/astro.mjs'), 'build']),
+    build: env => run(process.execPath, [resolve('node_modules/astro/bin/astro.mjs'), 'build'], env),
     exportPdf: () => run(process.execPath, ['scripts/pdf.mjs']),
     read: file => readFileSync(join(cwd, 'dist', file), 'utf8'),
   };

@@ -6,7 +6,7 @@
 
 每种语言维护一份 YAML，用 Astro 生成 htop 风格的个人网站，用 Typst 在本地导出 A4 简历。网站上可以展示项目和文章，投递时再为 PDF 补充私人邮箱和工作经历。
 
-[**在线演示**](https://g-xd.github.io/cvtop/zh/) · [快速开始](#快速开始) · [配置](#配置) · [本地导出 PDF](#本地导出-pdf) · [部署](#部署)
+[**在线演示**](https://g-xd.github.io/cvtop/) · [快速开始](#快速开始) · [配置](#配置) · [本地导出 PDF](#本地导出-pdf) · [部署](#部署)
 
 <picture>
   <source media="(max-width: 519px)" srcset="docs/mobile.png">
@@ -247,9 +247,9 @@ typst compile --ignore-system-fonts --font-path fonts --input lang=en --input th
 
 ### 其他静态托管
 
-仅上传通过校验的 `dist/` 内容，保留目录结构和 `licenses/` 下的许可文件。首页是默认语言，各语言分别位于 `zh/` 和 `en/`。所有站内资源使用相对路径，支持域名根目录和仓库子路径。不要把整个源码目录作为网站根目录。
+仅上传通过校验的 `dist/` 内容，保留目录结构和 `licenses/` 下的许可文件。默认语言使用站点根路径，另一种语言使用对应的子目录。例如，默认中文时，中文首页为 `/cvtop/`，英文首页为 `/cvtop/en/`。原来的 `/cvtop/zh/` 和带 `index.html` 的链接仍可访问。所有站内资源使用相对路径，支持域名根目录和仓库子路径。不要把整个源码目录作为网站根目录。
 
-离线分享时可以把 `dist/` 内的文件打包，或直接打开 `dist/index.html`。从旧版本升级时，请清除托管端及缓存中残留的 `resume.zh.pdf` 和 `resume.en.pdf`，确认旧地址无法下载。
+日常构建的 `dist/` 可打包分享，也可直接打开 `dist/index.html`。本地文件保留 `index.html`，关闭 JavaScript 仍能切换语言。GitHub Pages 工作流直接生成目录链接。从旧版本升级时，请清除托管端及缓存中残留的 `resume.zh.pdf` 和 `resume.en.pdf`，确认旧地址无法下载。
 
 ## 构建与验证
 
@@ -262,7 +262,7 @@ typst compile --ignore-system-fonts --font-path fonts --input lang=en --input th
 | `npm run check` | 检查 Astro 组件和 TypeScript |
 | `npm test` | 验证双端同步、单语、可见性、分页、错误处理和发布检查 |
 | `npm run verify` | 运行类型检查和 `npm test`，再执行 `npm run build`，覆盖站点根路径和仓库子路径 |
-| `npm run test:browser` | 使用本机 Chrome 和临时示例，验证键盘、搜索、跨年时间轴和无脚本离线语言切换 |
+| `npm run test:browser` | 使用本机 Chrome 和临时示例，验证键盘、搜索、跨年时间轴、在线短链接和离线语言切换 |
 
 只有 `npm test` 和 `npm run verify` 额外需要 Poppler 的 `pdftotext`、`pdffonts` 和 `pdfinfo`，并且都需要 Typst。macOS 可用 `brew install poppler`，Ubuntu 可用 `sudo apt-get install poppler-utils`。网站日常开发和本地导出 PDF 均无需 Poppler。
 

@@ -1,5 +1,5 @@
 ---
-import { available, decorations, type Page } from '../lib/resume';
+import { available, primary, decorations, type Page } from '../lib/resume';
 import type { Language } from '../lib/data';
 import { screen } from '../lib/terminal';
 
@@ -11,6 +11,8 @@ const web = profile?.contacts.find(c => c.type === 'github') ?? profile?.contact
 const mail = profile?.contacts.find(c => c.type === 'email');
 const target = groups.find(g => g.id === 'projects') ?? groups.find(g => g.id !== 'writing');
 const other = available.find(code => code !== lang);
+const directory = other && other !== primary ? base + other + '/' : base;
+const offline = !import.meta.env.DEV && process.env.CVTOP_PAGES !== '1';
 ---
 {groups.length > 0 && <>
   <div id="finder" role="search" hidden>
@@ -31,7 +33,7 @@ const other = available.find(code => code !== lang);
     {web && <a href={web.value} data-key="F2"><kbd>F2</kbd><span>{web.type === 'github' ? 'GitHub' : t.site}</span></a>}
     {target && <a href={'#' + target.id} data-key="F3"><kbd>F3</kbd><span>{t.short[target.id]}</span></a>}
     {mail && <a href={'mailto:' + mail.value} data-key="F4"><kbd>F4</kbd><span>{t.mail}</span></a>}
-    {other && <a lang={other} hreflang={other} href={base + other + (import.meta.env.DEV ? '/' : '/index.html')} data-key="F5" aria-label={other === 'zh' ? '中文' : 'English'}>
+    {other && <a lang={other} hreflang={other} href={directory + (offline ? 'index.html' : '')} data-key="F5" aria-label={other === 'zh' ? '中文' : 'English'}>
       <kbd>F5</kbd><span>{t.language}</span>
     </a>}
     {groups.some(g => g.id === 'writing') && <a href="#writing" data-key="F6"><kbd>F6</kbd><span>{t.short.writing}</span></a>}
@@ -48,3 +50,11 @@ const other = available.find(code => code !== lang);
     </>}
   </nav>
 </footer>
+{other && offline && <script is:inline>
+  // A downloaded copy needs explicit filenames, even without JavaScript.
+  // When the same files are served over HTTP, link to directories instead.
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    const link = document.querySelector('#commands a[hreflang]');
+    link.href = new URL('./', link.href).href;
+  }
+</script>}
