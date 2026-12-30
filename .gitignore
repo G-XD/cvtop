@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+/exports/
+*.local.yaml
+*.local.yml
+.tools/
+.DS_Store
+*.log
+.env
+.env.*
+*.pdf

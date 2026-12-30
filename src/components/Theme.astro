@@ -1,0 +1,41 @@
+---
+import latte from '../../themes/latte.json';
+import mocha from '../../themes/mocha.json';
+import { theme } from '../lib/resume';
+
+const palettes = { latte, mocha };
+const css = Object.entries(palettes).map(([name, colors]) => {
+  const tokens = Object.entries(colors).map(([key, value]) => '--' + key + ':' + value).join(';');
+  return 'html[data-theme="' + name + '"]{' + tokens + '}';
+}).join('');
+---
+<meta name="theme-color" content={palettes[theme].base} />
+<style is:inline set:html={css}></style>
+<script is:inline>
+  // Restore the theme before first paint.
+  (() => {
+    const root = document.documentElement;
+    const key = 'cvtop:theme:' + new URL(root.dataset.base, location.href).pathname;
+    try {
+      const stored = localStorage.getItem(key);
+      if (stored === 'latte' || stored === 'mocha') root.dataset.theme = stored;
+    } catch {}
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('#theme');
+      const meta = document.querySelector('meta[name=theme-color]');
+      function sync() {
+        const label = root.dataset.theme === 'mocha' ? toggle.dataset.light : toggle.dataset.dark;
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+        meta.content = getComputedStyle(root).getPropertyValue('--base').trim();
+      }
+      toggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'mocha' ? 'latte' : 'mocha';
+        try { localStorage.setItem(key, root.dataset.theme); } catch {}
+        sync();
+      });
+      sync();
+      toggle.hidden = false;
+    });
+  })();
+</script>

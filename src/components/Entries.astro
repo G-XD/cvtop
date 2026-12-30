@@ -1,0 +1,35 @@
+---
+import { period, type WebRow } from '../lib/resume';
+import { contextLine, screen } from '../lib/terminal';
+import type { Language } from '../lib/data';
+import Lines from './Lines.astro';
+
+interface Props { rows: WebRow[]; offset: number; lang: Language }
+const { rows, offset, lang } = Astro.props;
+const processes = rows.flatMap(row => [
+  { item: row, row, branch: '' },
+  ...row.projects.map((item, index) => ({
+    item, row, branch: index + 1 === row.projects.length ? '└─' : '├─',
+  })),
+]);
+---
+<ol class="processes" start={offset + 1}>
+  {processes.map(({ item, row, branch }, i) => (
+    <li class:list={['process', row.status, { child: branch, job: !branch && 'company' in row }]}
+      data-start={row.date ?? row.start} data-end={row.date ?? row.end}
+      data-topics={item.topics.join(' ') || undefined}>
+      <details>
+        <summary class="row columns">
+          <span class="pid">{String(offset + i + 1).padStart(3, '0')}</span>
+          <span class="name">
+            {branch && <i aria-hidden="true">{branch} </i>}<b>{item.name}</b>
+          </span>
+          <span class="time" title={branch ? screen[lang].inherited + ' · ' + row.name : undefined}>{period(row, lang)}</span>
+          <span class="state" lang="en">{row.status}</span>
+          <span class="context">{contextLine(item)}</span>
+        </summary>
+        <Lines item={item} lang={lang} />
+      </details>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,33 @@
+---
+import type { WebRow } from '../lib/resume';
+import { screen } from '../lib/terminal';
+import type { Language } from '../lib/data';
+import Highlight from './Highlight.astro';
+
+interface Props {
+  item: WebRow | WebRow['projects'][number]
+  lang: Language
+}
+const { item, lang } = Astro.props;
+const t = screen[lang];
+const role = 'role' in item ? item.role : undefined;
+---
+<div class="record">
+  {role && <p class="role">{role}</p>}
+  {item.context && <p class="lead">{item.context}</p>}
+  {item.description && <p><Highlight text={item.description} /></p>}
+  {item.highlights.map(text => <p><Highlight text={text} /></p>)}
+  {item.details && <p class="extended"><Highlight text={item.details} /></p>}
+  {item.stack.length > 0 &&
+    <div class="stack">
+      <h3>{t.stack}</h3>
+      <ul>{item.stack.map(tool => <li>{tool}</li>)}</ul>
+    </div>
+  }
+  {item.url &&
+    <div class="links">
+      <h3>{t.links}</h3>
+      <a href={item.url} aria-label={t.open + ' · ' + item.name}>{item.name} ↗</a>
+    </div>
+  }
+</div>

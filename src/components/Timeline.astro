@@ -1,0 +1,40 @@
+---
+import type { Language } from '../lib/data';
+import type { Page } from '../lib/resume';
+import { screen } from '../lib/terminal';
+import { timeline } from '../lib/timeline';
+
+interface Props { groups: Page['groups']; lang: Language }
+const { groups, lang } = Astro.props;
+const today = new Date().toISOString().slice(0, 7);
+const chart = timeline(groups, today);
+const tracks = chart?.tracks.map(track => ({
+  ...track, hidden: track.spans.every(span => !span.length),
+})) ?? [];
+const years = chart ? chart.endYear - chart.startYear + 1 : 0;
+// Narrow layouts show the two endpoints or just the three tracks.
+const tickCount = Math.min(4, years);
+const ticks = Array.from({ length: tickCount }, (_, i) =>
+  Math.round(i * (years - 1) / Math.max(1, tickCount - 1)));
+---
+{chart && (
+  <div class="timeline" hidden={tracks.every(t => t.hidden)} role="img"
+    aria-label={screen[lang].timeline + ' ' + chart.startYear + '–' + chart.endYear}
+    data-year={chart.startYear} data-month={today} style={`--months:${years * 12}`}>
+    <div class="ruler">
+      {ticks.map(year => (
+        <span style={`left:${year * 100 / years}%`}>{chart.startYear + year}</span>
+      ))}
+    </div>
+    {tracks.map(({ id, spans, hidden }) => (
+      <div class:list={['meter', id]} hidden={hidden}>
+        <span lang="en">{id}</span>
+        <div class="cells">
+          {spans.map(({ start, length, pid }) => (
+            <i data-pid={pid} hidden={!length} style={`--start:${start};--length:${length}`}></i>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+)}

@@ -1,0 +1,50 @@
+---
+import { available, decorations, type Page } from '../lib/resume';
+import type { Language } from '../lib/data';
+import { screen } from '../lib/terminal';
+
+interface Props { lang: Language; cv: Page; base: string }
+const { lang, cv, base } = Astro.props;
+const { groups, profile } = cv;
+const t = screen[lang];
+const web = profile?.contacts.find(c => c.type === 'github') ?? profile?.contacts.find(c => c.type === 'website');
+const mail = profile?.contacts.find(c => c.type === 'email');
+const target = groups.find(g => g.id === 'projects') ?? groups.find(g => g.id !== 'writing');
+const other = available.find(code => code !== lang);
+---
+{groups.length > 0 && <>
+  <div id="finder" role="search" hidden>
+    <label for="query">{t.search} <span>/</span></label>
+    <input id="query" type="search" aria-label={t.find} placeholder={t.find} autocomplete="off"
+      spellcheck="false" aria-controls="resume" />
+    <output id="match-count" for="query" aria-live="polite"></output>
+    <span class="search-hint">{t.searchHint}</span>
+    <button type="button" data-close aria-label={t.close}>×</button>
+  </div>
+  <button type="button" id="menu-toggle" class="js-only" aria-expanded="false" aria-controls="commands">
+    {t.menu}<span aria-hidden="true">▾</span>
+  </button>
+</>}
+<footer class:list={{ 'no-legend': !decorations.footer }}>
+  <nav id="commands" aria-label={t.nav}>
+    {groups.length > 0 && <a href="#intro" data-about data-key="F1"><kbd>F1</kbd><span>{t.about}</span></a>}
+    {web && <a href={web.value} data-key="F2"><kbd>F2</kbd><span>{web.type === 'github' ? 'GitHub' : t.site}</span></a>}
+    {target && <a href={'#' + target.id} data-key="F3"><kbd>F3</kbd><span>{t.short[target.id]}</span></a>}
+    {mail && <a href={'mailto:' + mail.value} data-key="F4"><kbd>F4</kbd><span>{t.mail}</span></a>}
+    {other && <a lang={other} hreflang={other} href={base + other + (import.meta.env.DEV ? '/' : '/index.html')} data-key="F5" aria-label={other === 'zh' ? '中文' : 'English'}>
+      <kbd>F5</kbd><span>{t.language}</span>
+    </a>}
+    {groups.some(g => g.id === 'writing') && <a href="#writing" data-key="F6"><kbd>F6</kbd><span>{t.short.writing}</span></a>}
+    <button id="theme" type="button" hidden data-light={t.light} data-dark={t.dark} data-key="F7">
+      <kbd>F7</kbd><span>{t.theme}</span>
+    </button>
+    {groups.length > 0 && <>
+      <button class="js-only" type="button" data-key="F9" data-search aria-keyshortcuts="/">
+        <kbd>F9</kbd><span>{t.search}</span>
+      </button>
+      <button class="js-only" type="button" data-key="F10" data-view data-open={t.inspect} data-shut={t.collapse}>
+        <kbd>F10</kbd><span>{t.inspect}</span>
+      </button>
+    </>}
+  </nav>
+</footer>

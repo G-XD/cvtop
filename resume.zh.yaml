@@ -1,0 +1,144 @@
+# 虚构示例。修改这里即可同时更新网页和 PDF。
+profile:
+  name: 林舟
+  user: linzhou
+  role: 高级后端工程师
+  city: 杭州
+  contacts:
+    - type: email
+      value: linzhou@example.com
+    - type: website
+      value: https://example.com
+
+summary: 专注于 AI 推理网关和分布式系统，擅长降低请求延迟、缩短故障恢复时间。
+
+web_intro:
+  role: 后端工程师
+  summary: 这里放着我的调试工具和工程笔记。周末骑车去拍运河边的老桥。
+
+skills:
+  languages: [Go, Python]
+  tools: [Redis, PostgreSQL, Kafka, Kubernetes]
+
+# 日期精确到月。在职时省略 end，已结束的工作填写 end 并使用 done。
+experience:
+  - id: qilan
+    company: 栖岚智能
+    role: 高级后端工程师
+    start: "2023-07"
+    status: running
+    projects:
+      - id: gateway
+        name: 流式推理网关
+        topics: [streaming]
+        context: 3,000 请求/秒 · P99 延迟 18 ms → 7 ms
+        stack: [Go, HTTP, SSE]
+        description: 重写流式转发模块，复用读写缓冲区，在客户端断开时主动取消上游请求。
+        highlights:
+          - 在每秒 **3,000** 次请求的压测中，网关引入的 P99 延迟从 **18 ms** 降至 **7 ms**。
+        details: 用相同的响应内容对比直连和经过网关的请求，单独统计转发开销，排除模型生成时间的影响。
+      - name: 多区域故障切换
+        context: 单区域断网 · 跨区切换 90 秒 → 12 秒
+        stack: [Go, Redis, Prometheus]
+        description: 按模型和区域跟踪超时率，隔离异常节点，用小流量探测节点是否恢复。
+        highlights:
+          - 单区域断网演练中，跨区流量切换时间从 **90 秒** 缩短至 **12 秒**。
+        details: 按区域分别维护健康状态，优先把请求转发到同模型的健康节点。恢复后逐步放量，避免流量一次性回切。
+
+  - company: 松屿零售
+    role: 后端工程师
+    start: "2020-07"
+    end: "2023-06"
+    status: done
+    projects:
+      - name: 订单履约系统
+        topics: [replay]
+        context: 回放 100 万条支付消息 · 零重复发货
+        stack: [Go, PostgreSQL, Kafka]
+        description: 为支付回调增加幂等键，在同一事务中更新订单状态并记录待发送的履约事件。
+        highlights:
+          - 回放 **100 万条** 含重复回调的支付消息，未产生重复发货指令。
+        details: 以商户号和支付流水号构建唯一键。测试覆盖重复投递、写入后重试和消费者重启三种情况。
+
+projects:
+  - id: tracefold
+    name: tracefold
+    topics: [tracing]
+    context: 把散落在各个服务里的日志拼成一棵调用树
+    role: 命令行工具
+    url: https://example.com/#tracefold
+    start: "2024-03"
+    status: running
+    description: 按请求 ID 合并多份日志，在终端生成调用树，标出耗时最长的请求链路。
+    highlights:
+      - 改用流式解析和外部排序后，处理 2 GB 日志的峰值内存从 **1.6 GB** 降至 **96 MB**。
+    details: 最初写它，是因为一次请求要经过三个服务。我想在终端里输入一个请求 ID，就看到时间花在哪一步。现在，日志片段先在磁盘上按时间合并，顺序读一遍就够了。
+
+  # 这个项目只在网页出现，PDF 的后续编号会自动前移。
+  - name: sse-watch
+    topics: [streaming, tracing]
+    context: 在终端里看每两条 SSE 事件相隔多久
+    role: 流式调试工具
+    url: https://example.com/#sse-watch
+    start: "2025-09"
+    status: paused
+    description: 一段回答在屏幕上停了两秒，接着又突然蹦出一整段。我想知道这两秒里，数据到了哪儿。
+    details: 工具记录每条 `SSE` 事件的到达时间，算出它和上一条相隔多久。把网关两侧的记录排在一起，就能看出数据从哪一段开始积压。
+    pdf: false
+
+opensource:
+  - name: queue-replay
+    topics: [replay]
+    context: Kafka 消息回放 · 限速和断点续传
+    role: 维护者
+    url: https://example.com/#queue-replay
+    start: "2022-05"
+    end: "2024-02"
+    status: done
+    highlights:
+      - 为 Kafka 消息回放工具增加限速与断点续传，支持按时间范围重放消息。
+      - text: 写入前可预览目标集群、分区和预计消息数，方便核对回放范围。
+        web: false
+    details: 新增 [预览模式](https://example.com/#preview)，在写入前输出目标集群、分区和预计消息数。
+
+education:
+  - name: 江岚大学
+    role: 计算机科学与技术（本科）
+    details: 在江岚大学系统实验室研究突发流量下的请求分配，回放相同的请求序列，对比轮询与最少连接策略的排队时间。
+    start: "2016-09"
+    end: "2020-06"
+    status: done
+
+# 下列三个模块在 config.yaml 中设置了 pdf: false。去掉对应开关即可打印。
+writing:
+  - name: 复现流式接口的长尾延迟
+    topics: [streaming]
+    context: 区分模型首字延迟与代理缓冲
+    role: 工程笔记
+    date: "2026-03"
+    url: https://example.com/#streaming-latency
+    description: 只看请求总耗时，很难知道用户是在等第一个字，还是读到一半卡住了。我把这两个时间分开记。
+    details: 用固定间隔发送的事件流做对照。直连上游时，事件逐条到达。经代理时，几条事件挤在同一瞬间出现。沿着这条线索，我检查了代理的缓冲设置。
+  - name: 如何安全地重放一批订单消息
+    topics: [replay]
+    context: 重复回调、幂等键与消费重试
+    role: 工程笔记
+    date: "2024-11"
+    url: https://example.com/#replaying-orders
+    description: 回放前，我先核对集群、分区、时间段和预计消息数，再用一小批含重复回调的消息检查幂等性。
+    details: 最后一次测试刻意在写入成功、确认消费前重启进程。确认同一笔订单只会发出一次履约指令之后，才逐步放开限速。
+
+research:
+  - name: 负载突增时的请求分配策略
+    context: 轮询与最少连接策略的排队时间
+    role: 江岚大学系统实验室
+    date: "2020-05"
+    url: https://example.com/#load-balancing
+    description: 通过回放不同突发强度的请求，对比轮询与最少连接两种策略的排队时间。
+
+awards:
+  - name: 年度工程实践奖
+    context: 为多区域故障演练开发流量回放工具
+    role: 栖岚智能
+    date: "2025-12"
+    description: 为多区域故障演练开发流量回放工具，让团队能在发布前复现跨区切换。

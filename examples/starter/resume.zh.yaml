@@ -1,0 +1,39 @@
+# 复制到项目根目录后再填写。这里只放公开资料，私人邮箱写在 resume.zh.local.yaml。
+profile:
+  name: 你的名字
+  role: 后端工程师
+  city: 杭州
+  contacts:
+    - type: website
+      value: https://example.com
+
+summary: 开发订单服务，也为团队编写日志分析工具。
+
+skills:
+  languages: [Go, Python]
+  tools: [PostgreSQL, Redis, Docker]
+
+experience:
+  - company: 公司名称
+    role: 后端工程师
+    start: "2023-07"
+    status: running  # 离职后改为 done，并在同一级添加 end，例如 "2025-06"。
+    projects:
+      - name: 订单查询服务
+        stack: [Go, PostgreSQL]
+        highlights:
+          - 将订单查询的 P99 延迟从 **200 ms** 降至 **50 ms**。
+          - 为客服团队新增按客户和日期批量导出订单的功能。
+
+projects:
+  - name: log-slice
+    url: https://example.com/log-slice
+    start: "2024-03"
+    status: running
+    description: 按请求 ID 从多个日志文件中提取一次请求的完整记录。
+
+education:
+  - name: 学校名称
+    role: 计算机科学与技术（本科）
+    start: "2019-09"
+    end: "2023-06"

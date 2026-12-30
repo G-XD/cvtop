@@ -1,0 +1,49 @@
+---
+import { decorations, type Page } from '../lib/resume';
+import Highlight from './Highlight.astro';
+
+interface Props { cv: Page; parts: Page['intro'] }
+const { cv, parts } = Astro.props;
+const { profile, summary, skills } = cv;
+---
+<div class="identity">
+  {parts.map(part => {
+    if (part === 'profile' && profile) return (
+      <>
+        <h1>
+          <a href="#intro" data-about>{profile.name}</a>{decorations.cursor && <span class="cursor" aria-hidden="true"></span>}
+        </h1>
+        {(profile.role || profile.city || profile.availability) &&
+          <div class="identity-line">
+            {profile.role && <strong>{profile.role}</strong>}
+            {profile.city && <span class="city">{profile.city}</span>}
+            {profile.availability && <span class="availability">{profile.availability}</span>}
+          </div>
+        }
+      </>
+    );
+    if (part === 'summary') return <p class="summary"><Highlight text={summary} /></p>;
+    if (part === 'skills') return (
+      <div class="skills">
+        {skills.map(group => (
+          <div class="field">
+            <span>{group.name === 'languages' ? 'lang' : group.name}</span>
+            <ul>{group.items.map(item => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    );
+  })}
+  {parts.includes('profile') && !!profile?.contacts.length &&
+    <div class="field contacts">
+      <span>links</span>
+      <ul>
+        {profile.contacts.map(({ type, value }) => (
+          <li>
+            <a href={type === 'email' ? 'mailto:' + value : value}>{value.replace(/^https?:\/\//, '')}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  }
+</div>

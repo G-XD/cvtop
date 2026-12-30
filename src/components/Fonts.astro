@@ -1,0 +1,10 @@
+---
+interface Props { base: string }
+const { base } = Astro.props;
+const faces = ['Regular', 'Bold'].flatMap((weight, i) =>
+  ['mono', 'han'].map(family =>
+    `@font-face{font-family:"cvtop ${family}";src:url("${base}fonts/${family}-${weight}.woff2") format("woff2");font-weight:${i ? 700 : 400};font-display:swap}`
+  )
+);
+---
+<style is:inline set:html={faces.join('')}></style>

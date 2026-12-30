@@ -1,0 +1,39 @@
+{
+  "name": "cvtop",
+  "version": "1.0.0",
+  "description": "A terminal-inspired personal website and PDF résumé, powered by YAML, Astro and Typst.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "pdf": "node scripts/pdf.mjs",
+    "build": "node scripts/verify.mjs --public && astro build && node scripts/verify.mjs",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser/*.test.mjs",
+    "check": "astro check",
+    "verify": "npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "astro": "7.5.4",
+    "subset-font": "2.10.0",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.5",
+    "playwright-core": "1.62.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}

@@ -1,0 +1,26 @@
+# Homepage defaults. Remove the unused resume file to publish just one language.
+# 首页默认语言和主题。只发布一种语言时，移走另一份简历文件。
+layout: htop
+default_language: zh
+default_theme: latte
+
+decorations:
+  mascot: true
+  cursor: true
+  highlight: true
+  footer: true
+
+# Language files take precedence. The website prefers web_order within each file.
+# 语言文件中的顺序优先。同一文件中网页优先用 web_order，PDF 只用 section_order。
+web_order: [projects, opensource, writing, experience, education, research, awards]
+section_order: [experience, projects, opensource, education, writing, research, awards]
+
+# Both outputs include every section by default. Keep these three on the website only.
+# 默认两端都显示。以下三栏只在网页上展示。
+sections:
+  writing:
+    pdf: false
+  research:
+    pdf: false
+  awards:
+    pdf: false

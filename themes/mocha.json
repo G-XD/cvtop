@@ -1,0 +1,16 @@
+{
+  "base": "#1e1e2e",
+  "mantle": "#181825",
+  "surface": "#45475a",
+  "overlay": "#7f849c",
+  "muted": "#bac2de",
+  "text": "#cdd6f4",
+  "blue": "#89b4fa",
+  "green": "#a6e3a1",
+  "ink": "#eef0ff",
+  "accent": "#89b4fa",
+  "purple": "#cba6f7",
+  "positive": "#a6e3a1",
+  "selection": "#2c3b57",
+  "paper": "#11111b"
+}

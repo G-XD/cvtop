@@ -1,0 +1,20 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+// Mirrors the three safe inline forms in resume.typ. Always escape the text.
+const token = /\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\[\]\n]+)\]\((https?:\/\/[^\s()]+)\)/g;
+const parts = [];
+let cursor = 0;
+for (const match of text.matchAll(token)) {
+  const [all, bold, code, title, url] = match;
+  parts.push({ plain: text.slice(cursor, match.index) }, { bold, code, title, url });
+  cursor = match.index + all.length;
+}
+parts.push({ plain: text.slice(cursor) });
+---
+{parts.map(part =>
+  part.bold ? <strong>{part.bold}</strong>
+  : part.code ? <code>{part.code}</code>
+  : part.url ? <a href={part.url}>{part.title}</a>
+  : part.plain
+)}

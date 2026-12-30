@@ -1,0 +1,20 @@
+{
+  "zh": {
+    "title": "个人简历",
+    "sections": {
+      "profile": "个人信息", "summary": "个人简介", "skills": "技术栈",
+      "experience": "工作经历", "projects": "个人项目", "opensource": "开源贡献",
+      "education": "教育背景", "writing": "技术文章", "research": "研究成果", "awards": "荣誉与认证"
+    },
+    "present": "至今", "years": " 年", "months": " 个月"
+  },
+  "en": {
+    "title": "Resume",
+    "sections": {
+      "profile": "Profile", "summary": "Summary", "skills": "Skills",
+      "experience": "Experience", "projects": "Projects", "opensource": "Open Source",
+      "education": "Education", "writing": "Writing", "research": "Research", "awards": "Awards"
+    },
+    "present": "Present", "years": "y", "months": "mo"
+  }
+}

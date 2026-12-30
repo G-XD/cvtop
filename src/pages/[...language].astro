@@ -1,0 +1,76 @@
+---
+import { available, primary, pages, isHeader, theme, decorations } from '../lib/resume';
+import { screen } from '../lib/terminal';
+import type { Language } from '../lib/data';
+import Theme from '../components/Theme.astro';
+import Fonts from '../components/Fonts.astro';
+import Info from '../components/Info.astro';
+import Entries from '../components/Entries.astro';
+import Panels from '../components/Panels.astro';
+import Timeline from '../components/Timeline.astro';
+import Commands from '../components/Commands.astro';
+import '../styles/terminal.css';
+import '../styles/panels.css';
+
+export function getStaticPaths() {
+  return [
+    { params: { language: undefined }, props: { lang: primary } },
+    ...available.map(lang => ({ params: { language: lang }, props: { lang } })),
+  ];
+}
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const ui = screen[lang];
+const cv = pages.get(lang)!;
+const { profile, intro, groups } = cv;
+const base = Astro.params.language ? '../' : './';
+const title = [profile?.name, profile?.role].filter(Boolean).join(' · ') || ui.title;
+const hasRows = groups.length > 0;
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme={theme} data-base={base}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {cv.summary && <meta name="description" content={cv.summary} />}
+    <link rel="icon" type="image/svg+xml" href={base + 'mascot.svg'} />
+    <Theme />
+    <Fonts base={base} />
+    {hasRows && <script is:inline defer src={base + 'terminal.js'}></script>}
+  </head>
+  <body class:list={{ emphasis: decorations.highlight, compact: !decorations.footer }}>
+    <a class="skip" href="#resume">{ui.skip}</a>
+    <header id="intro">
+      {intro.length > 0 && <Info cv={cv} parts={intro} />}
+      {intro.includes('profile') && decorations.mascot && <Timeline groups={groups} lang={lang} />}
+    </header>
+    <div class="workspace">
+      <main id="resume" tabindex="-1">
+        {hasRows && <div class="column-head columns" aria-hidden="true">
+          <span>PID</span><span>NAME</span><span>TIME+</span><span>STATUS</span><span>CONTEXT</span>
+        </div>}
+        {groups.map(({id, rows, offset, duration}) => (
+          <section id={id} aria-labelledby={id + '-heading'}>
+            <div class="divider">
+              <h2 id={id + '-heading'}>
+                {ui.sections[id]}
+                {lang === 'zh' && <span lang="en">{screen.en.sections[id]}</span>}
+              </h2>
+              {id === 'experience' &&
+                <span class="uptime" hidden={!duration} data-years={ui.years} data-months={ui.months}>
+                  <b>UPTIME</b> <span>{duration}</span>
+                </span>}
+            </div>
+            {isHeader(id)
+              ? <Info cv={cv} parts={[id]} />
+              : <Entries rows={rows} offset={offset} lang={lang} />}
+          </section>
+        ))}
+        {hasRows && <p id="no-matches" hidden>{ui.empty}</p>}
+      </main>
+      {hasRows && <Panels lang={lang} cv={cv} />}
+    </div>
+    <Commands lang={lang} cv={cv} base={base} />
+  </body>
+</html>

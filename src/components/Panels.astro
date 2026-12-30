@@ -1,0 +1,62 @@
+---
+import type { Page } from '../lib/resume';
+import { screen } from '../lib/terminal';
+import type { Language } from '../lib/data';
+import Highlight from './Highlight.astro';
+interface Props { lang: Language; cv: Page }
+const { lang, cv } = Astro.props;
+const t = screen[lang];
+const bio = cv.profile && [cv.profile.role, cv.profile.city, cv.profile.availability].filter(Boolean).join(' · ');
+const help = [
+  ['↑ ↓ · j k', t.select], ['Enter', t.view], ['→', t.browse], ['←', t.list],
+  ['/ · F9', t.search], ['Esc', t.dismiss], ['? · F1', t.keys], ['F7', t.theme],
+];
+---
+<dialog id="inspect" aria-labelledby="entry-heading">
+  <h2 id="entry-heading"></h2>
+  <div class="panel-body" tabindex="0" role="region" aria-labelledby="entry-heading">
+    <div id="entry-meta"></div>
+    <div id="entry-text"></div>
+    <div id="related" hidden>
+      <h3 data-children={t.projects} data-more={t.more}>{t.projects}</h3>
+      <div></div>
+    </div>
+    <div id="entry-links" class="record"></div>
+  </div>
+  <button type="button" data-close aria-label={t.close}>×</button>
+  <div class="panel-actions">
+    <span class="panel-hint" data-browse={t.scrollHint}>{t.panelHint}</span>
+    <button type="button" data-step="-1" aria-label={t.previous}>↑ {t.previous}</button>
+    <button type="button" data-step="1" aria-label={t.next}>↓ {t.next}</button>
+    <button type="button" data-close>{t.back}</button>
+  </div>
+</dialog>
+<dialog id="keys" aria-labelledby="keys-heading">
+  <button type="button" data-close aria-label={t.close}>×</button>
+  <h2 id="keys-heading">
+    {cv.profile?.name ?? t.keys}
+    {cv.profile?.user && <code>{cv.profile.user}@dev:~ $ cvtop</code>}
+  </h2>
+  <dl class="about">
+    {bio && <div><dt>who</dt><dd>{bio}</dd></div>}
+    {cv.summary && <div><dt>bio</dt><dd><Highlight text={cv.summary} /></dd></div>}
+    {cv.skills.length > 0 && <div>
+      <dt>stack</dt><dd class="about-stack">{cv.skills.flatMap(group => group.items).join(' · ')}</dd>
+    </div>}
+    {cv.profile && cv.profile.contacts.length > 0 && <div>
+      <dt>links</dt>
+      <dd><ul class="about-links">
+        {cv.profile.contacts.map(c => <li>
+          <a href={c.type === 'email' ? 'mailto:' + c.value : c.value}>{c.value.replace(/^https?:\/\//, '')} ↗</a>
+        </li>)}
+      </ul></dd>
+    </div>}
+  </dl>
+  <h3>{t.help}</h3>
+  <dl class="bindings">
+    {help.map(([key, desc]) => <div><dt><kbd>{key}</kbd></dt><dd>{desc}</dd></div>)}
+  </dl>
+  <nav aria-label={t.nav}>
+    {cv.groups.map(g => <a href={'#' + g.id}>{t.sections[g.id]}</a>)}
+  </nav>
+</dialog>

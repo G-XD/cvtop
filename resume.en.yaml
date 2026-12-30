@@ -1,0 +1,141 @@
+# Fictional example. This file can have its own sections, order and number of entries.
+web_order: [projects, opensource, writing, experience, education, research, awards]
+section_order: [experience, opensource, projects, education, writing, research, awards]
+
+profile:
+  name: Zhou Lin
+  user: linzhou
+  role: Senior Backend Engineer
+  city: Hangzhou
+  contacts:
+    - type: email
+      value: linzhou@example.com
+    - type: website
+      value: https://example.com
+
+summary: I build low-latency inference gateways and keep streaming requests flowing through regional outages.
+
+web_intro:
+  role: Backend Engineer
+  summary: I build backend tools. On weekends I cycle along the canal to photograph old bridges.
+
+skills:
+  languages: [Go, Python]
+  tools: [Redis, PostgreSQL, Kafka, Kubernetes]
+
+experience:
+  - id: qilan
+    company: Qilan AI
+    role: Senior Backend Engineer
+    start: "2023-07"
+    status: running
+    projects:
+      - id: gateway
+        name: Streaming gateway
+        topics: [streaming]
+        context: 3,000 req/s · P99 overhead 18 ms → 7 ms
+        stack: [Go, HTTP, SSE]
+        description: Reused buffers and cancelled upstream work when clients disconnected.
+        highlights:
+          - Cut P99 proxy overhead from **18 ms** to **7 ms** at **3,000 requests/s**.
+        details: Replayed identical responses through the gateway and directly from the upstream service to isolate the cost of forwarding each stream.
+      - name: Regional failover
+        context: Regional outage drill · failover 90 s → 12 s
+        stack: [Go, Redis, Prometheus]
+        highlights:
+          - Cut failover time from **90 s** to **12 s** in a regional outage drill by tracking each model's error rate and probing recovering nodes.
+        details: Routed traffic to healthy replicas in other regions. Brought the recovered region back gradually after a series of successful probes.
+
+  - company: Songyu Retail
+    role: Backend Engineer
+    start: "2020-07"
+    end: "2023-06"
+    status: done
+    projects:
+      - name: Order fulfillment
+        topics: [replay]
+        context: 1M replayed messages · zero duplicate shipments
+        stack: [Go, PostgreSQL, Kafka]
+        highlights:
+          - text: Added idempotency keys to payment callbacks. Replayed **1 million** messages, including duplicates, without issuing a second shipment.
+            pdf: false
+          - text: Replayed **1 million** payment messages, including duplicates, without a second shipment. Idempotency keys prevented duplicate fulfillment.
+            web: false
+        details: Stored payment state and the outbound event in one transaction. Tested retries after writes, redelivery and consumer restarts.
+
+opensource:
+  - name: queue-replay
+    topics: [replay]
+    context: Rate-limited Kafka replay with checkpoints
+    role: Maintainer
+    url: https://example.com/#queue-replay
+    start: "2022-05"
+    end: "2024-02"
+    status: done
+    description: Added rate limits, checkpoints and a dry run to a Kafka replay tool.
+    details: The [preview](https://example.com/#preview) shows the target cluster, partitions and estimated message count before any writes.
+
+projects:
+  - id: tracefold
+    name: tracefold
+    topics: [tracing]
+    context: Rebuild a call tree from logs across services
+    role: CLI tool
+    url: https://example.com/#tracefold
+    start: "2024-03"
+    status: running
+    description: Grouped logs by request ID to show the slowest path through a service.
+    highlights:
+      - External sorting cut peak memory from **1.6 GB** to **96 MB** on a 2 GB log.
+    details: I wrote this after chasing a single request across three services. I wanted to paste a request ID into the terminal and see where the time went.
+  - name: sse-watch
+    topics: [streaming, tracing]
+    context: See the gap between two SSE events
+    role: Streaming debugger
+    url: https://example.com/#sse-watch
+    start: "2025-09"
+    status: paused
+    pdf: false
+    description: A reply froze for two seconds, then a whole paragraph appeared at once. I wanted to find out where the data was waiting.
+    details: This tool records each event’s arrival time and the gap since the last event. Compare both sides of the gateway to see where buffering begins.
+
+education:
+  - name: Jianglan University
+    role: BSc, Computer Science
+    details: At Jianglan Systems Lab, I replayed traffic bursts to measure how long requests waited in a queue under two balancing strategies, round robin and least connections.
+    start: "2016-09"
+    end: "2020-06"
+    status: done
+
+writing:
+  - name: Where a streaming response stalls
+    topics: [streaming]
+    context: Separating model latency from proxy buffering
+    role: Engineering notes
+    date: "2026-03"
+    url: https://example.com/#streaming-latency
+    description: How to distinguish model latency from proxy buffering with `SSE` timestamps.
+    details: I sent a stream at fixed intervals. The events arrived evenly on a direct connection but in bursts through the proxy. That led me to check the proxy’s buffer settings.
+  - name: Replaying orders safely
+    topics: [replay]
+    context: Duplicate callbacks, retries and idempotency
+    role: Engineering notes
+    date: "2024-11"
+    url: https://example.com/#replaying-orders
+    description: Before replaying events, I check the cluster, partitions, time range and expected volume. Then I try a small batch that includes duplicate callbacks.
+    details: I restart the consumer after a write but before an acknowledgement. Once I see just one shipment instruction per order, I increase the replay rate.
+
+research:
+  - name: Load balancing under bursty traffic
+    context: Round robin vs. least connections
+    role: Jianglan Systems Lab
+    date: "2020-05"
+    url: https://example.com/#load-balancing
+    description: Replayed traffic bursts to compare queueing delays under round robin and least connections.
+
+awards:
+  - name: Engineering Practice Award
+    context: Traffic replay for regional failover drills
+    role: Qilan AI
+    date: "2025-12"
+    description: Built a traffic replay tool to test regional failover before releases.

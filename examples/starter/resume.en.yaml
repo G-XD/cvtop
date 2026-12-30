@@ -1,0 +1,39 @@
+# Copy this file to the project root. Keep your private email in resume.en.local.yaml.
+profile:
+  name: Your Name
+  role: Backend Engineer
+  city: Hangzhou
+  contacts:
+    - type: website
+      value: https://example.com
+
+summary: I build order services and write log analysis tools for my team.
+
+skills:
+  languages: [Go, Python]
+  tools: [PostgreSQL, Redis, Docker]
+
+experience:
+  - company: Company Name
+    role: Backend Engineer
+    start: "2023-07"
+    status: running  # For a past job, use done and add end at this level, e.g. "2025-06".
+    projects:
+      - name: Order lookup service
+        stack: [Go, PostgreSQL]
+        highlights:
+          - Cut P99 latency for order queries from **200 ms** to **50 ms**.
+          - Enabled support staff to export orders in bulk by customer and date.
+
+projects:
+  - name: log-slice
+    url: https://example.com/log-slice
+    start: "2024-03"
+    status: running
+    description: Collects all log entries for a single request ID across multiple files.
+
+education:
+  - name: University Name
+    role: B.S. in Computer Science
+    start: "2019-09"
+    end: "2023-06"
