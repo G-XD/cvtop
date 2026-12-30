@@ -6,7 +6,7 @@
 
 每种语言维护一份 YAML，用 Astro 生成 htop 风格的个人网站，用 Typst 在本地导出 A4 简历。网站上可以展示项目和文章，投递时再为 PDF 补充私人邮箱和工作经历。
 
-[快速开始](#快速开始) · [配置](#配置) · [本地导出 PDF](#本地导出-pdf) · [部署](#部署)
+[**在线演示**](https://g-xd.github.io/cvtop/zh/) · [快速开始](#快速开始) · [配置](#配置) · [本地导出 PDF](#本地导出-pdf) · [部署](#部署)
 
 <picture>
   <source media="(max-width: 519px)" srcset="docs/mobile.png">

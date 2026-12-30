@@ -6,7 +6,7 @@
 
 Turn a YAML file into an htop-style personal website with Astro and an A4 résumé with Typst. Publish your projects and writing on the web. Add a private email address or extra work experience when you export the PDF locally.
 
-[Quick start](#quick-start) · [Configuration](#configuration) · [Local PDF export](#local-pdf-export) · [Deployment](#deployment)
+[**Live demo**](https://g-xd.github.io/cvtop/en/) · [Quick start](#quick-start) · [Configuration](#configuration) · [Local PDF export](#local-pdf-export) · [Deployment](#deployment)
 
 <picture>
   <source media="(max-width: 519px)" srcset="docs/mobile-en.png">
